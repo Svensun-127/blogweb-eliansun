@@ -173,7 +173,7 @@
 #hero-text {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.4vw, 4.4rem);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.01em;
   text-align: center;
