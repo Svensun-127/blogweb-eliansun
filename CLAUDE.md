@@ -10,7 +10,7 @@
 | 样式管理   | 原生 CSS + CSS 变量（集中管理主题色、字体、字号等设计令牌）              |
 | 动效实现   | 原生 CSS 为主，少量 JS 辅助（按需引入 GSAP 增强动效）                    |
 | 图标系统   | 手动绘制 SVG（极简线性描边风格，保证设计一致性）                        |
-| 字体方案   | 自托管字体：Cambria Math（标题/正文） + SimSun/宋体（中文内容）          |
+| 字体方案   | 系统字体：英文 Georgia + 中文华文中宋，按字符自动回退                 |
 | 播客实现   | RSS 2.0 XML 静态托管 + 客户端 JS 解析渲染                              |
 | 部署方式   | Render 静态站点（具体步骤参考 PLAN.md）                                 |
 
@@ -27,9 +27,9 @@
 ### 2.2 字体体系
 | Token 名称       | 取值                                      | 应用场景               |
 |------------------|-------------------------------------------|------------------------|
-| `--font-display` | 'Cambria Math', 'SimSun', '宋体', serif   | 大标题、标语、页面标题 |
-| `--font-body`    | 'Cambria Math', serif                     | 英文正文               |
-| `--font-cjk`     | 'SimSun', '宋体', serif                   | 中文内容               |
+| `--font-display` | Georgia, STZhongsong, 华文中宋, serif      | 标题，中英文按字符回退 |
+| `--font-body`    | Georgia, STZhongsong, 华文中宋, serif      | 正文，中英文按字符回退 |
+| `--font-cjk`     | Georgia, STZhongsong, 华文中宋, serif      | 中文及中英混排         |
 
 ### 2.3 字号体系（Modular Scale 1.25）
 | 层级   | 字号取值                | 应用场景               |
@@ -70,7 +70,7 @@
 ├── assets/
 │   ├── images/         # 人像、背景图（压缩后本地托管）
 │   ├── icons/          # SVG 图标（日历、信封、Octocat 等）
-│   └── fonts/          # 自托管字体文件（Cambria Math/SimSun）
+│   └── fonts/          # 如需自定义字体时存放字体文件
 ├── rss/
 │   └── podcast.xml     # 播客 RSS 2.0 标准 feed 文件
 ├── AGENTS.md           # 开发规范文档（本文档）
@@ -80,7 +80,7 @@
 ## 四、编码规范
 ### 4.1 通用约束
 - 纯静态站点，不引入 Webpack/Vite 等构建工具链；
-- 字体/图片均本地托管，不依赖外部 CDN（如 Google Fonts）；
+- 使用系统字体栈（英文 Georgia、中文华文中宋），不依赖外部字体 CDN；图片本地托管；
 - 首屏加载时间目标 < 2s，图片需压缩、非关键 JS 按需加载；
 - 所有代码需兼顾无障碍性（HTML 加 aria-* 属性、语义化标签）。
 
