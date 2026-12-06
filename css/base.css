@@ -3,6 +3,38 @@
    Elian Personal Site
    ======================================== */
 
+@font-face {
+  font-family: "Liberation Serif";
+  src: url("../assets/fonts/LiberationSerif-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Serif";
+  src: url("../assets/fonts/LiberationSerif-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Serif";
+  src: url("../assets/fonts/LiberationSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Serif";
+  src: url("../assets/fonts/LiberationSerif-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* ---------- CSS Variables ---------- */
 :root {
   /* Light theme (default) — #0b1a30 + #F7F5E3 only */
@@ -20,9 +52,9 @@
   --color-control-text: #0b1a30;
 
   /* Typography */
-  --font-display: Georgia, SimSun, "宋体", serif;
-  --font-body: Georgia, SimSun, "宋体", serif;
-  --font-cjk: Georgia, SimSun, "宋体", serif;
+  --font-display: "Liberation Serif", SimSun, "宋体", serif;
+  --font-body: "Liberation Serif", SimSun, "宋体", serif;
+  --font-cjk: "Liberation Serif", SimSun, "宋体", serif;
 
   /* Scale */
   --text-hero: clamp(3rem, 8vw, 6rem);
@@ -142,7 +174,7 @@ ul, ol {
 /* ---------- Typography ---------- */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.04em;
 }

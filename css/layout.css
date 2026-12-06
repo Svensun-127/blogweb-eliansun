@@ -92,7 +92,7 @@
 
 #intro-text h2 {
   font-size: 2.5rem;          /* 由 2rem 放大至 2.5rem */
-  font-weight: 700;
+  font-weight: 400;
   text-align: center;
   color: var(--color-text);
 }
@@ -173,7 +173,7 @@
 #hero-text {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.4vw, 4.4rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.01em;
   text-align: center;
@@ -208,7 +208,7 @@ html[lang|="zh"] #hero-text span {
 #hero-subtitle {
   font-family: var(--font-cjk);
   font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-muted);
   letter-spacing: 0.06em;
   opacity: 0;
@@ -316,7 +316,7 @@ html[lang|="zh"] #hero-text span {
   color: var(--color-control-text);
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 400;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform 150ms var(--ease-out-expo);
 }
 

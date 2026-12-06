@@ -10,7 +10,7 @@
 | 样式管理   | 原生 CSS + CSS 变量（集中管理主题色、字体、字号等设计令牌）              |
 | 动效实现   | 原生 CSS 为主，少量 JS 辅助（按需引入 GSAP 增强动效）                    |
 | 图标系统   | 手动绘制 SVG（极简线性描边风格，保证设计一致性）                        |
-| 字体方案   | 中文宋体；全站英文 Georgia，标题粗细按层级设置                      |
+| 字体方案   | 英文自托管 Liberation Serif；中文使用 SimSun/宋体系统字体             |
 | 播客实现   | RSS 2.0 XML 静态托管 + 客户端 JS 解析渲染                              |
 | 部署方式   | Render 静态站点（具体步骤参考 PLAN.md）                                 |
 
@@ -27,9 +27,9 @@
 ### 2.2 字体体系
 | Token 名称       | 取值                                      | 应用场景               |
 |------------------|-------------------------------------------|------------------------|
-| `--font-display` | Georgia, SimSun, 宋体, serif                | 标题及正文统一字体     |
-| `--font-body`    | Georgia, SimSun, 宋体, serif                | 英文正文 Georgia      |
-| `--font-cjk`     | Georgia, SimSun, 宋体, serif                | 中文及中英混排         |
+| `--font-display` | Liberation Serif, SimSun, 宋体, serif       | 标题 Regular          |
+| `--font-body`    | Liberation Serif, SimSun, 宋体, serif       | 正文 Regular          |
+| `--font-cjk`     | Liberation Serif, SimSun, 宋体, serif       | 中文及中英混排         |
 
 ### 2.3 字号体系（Modular Scale 1.25）
 | 层级   | 字号取值                | 应用场景               |
@@ -70,7 +70,7 @@
 ├── assets/
 │   ├── images/         # 人像、背景图（压缩后本地托管）
 │   ├── icons/          # SVG 图标（日历、信封、Octocat 等）
-│   └── fonts/          # 如需自定义字体时存放字体文件
+│   └── fonts/          # Liberation Serif 字体及 OFL 许可证
 ├── rss/
 │   └── podcast.xml     # 播客 RSS 2.0 标准 feed 文件
 ├── AGENTS.md           # 开发规范文档（本文档）
@@ -80,7 +80,7 @@
 ## 四、编码规范
 ### 4.1 通用约束
 - 纯静态站点，不引入 Webpack/Vite 等构建工具链；
-- 使用系统字体栈，不依赖外部字体 CDN；图片本地托管；
+- Liberation Serif 字体与许可证本地托管，不依赖外部字体 CDN；图片本地托管；
 - 首屏加载时间目标 < 2s，图片需压缩、非关键 JS 按需加载；
 - 所有代码需兼顾无障碍性（HTML 加 aria-* 属性、语义化标签）。
 
