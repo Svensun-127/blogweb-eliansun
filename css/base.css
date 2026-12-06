@@ -20,9 +20,10 @@
   --color-control-text: #0b1a30;
 
   /* Typography */
-  --font-display: Georgia, "STZhongsong", "华文中宋", serif;
-  --font-body: Georgia, "STZhongsong", "华文中宋", serif;
-  --font-cjk: Georgia, "STZhongsong", "华文中宋", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-cjk: var(--font-sans);
 
   /* Scale */
   --text-hero: clamp(3rem, 8vw, 6rem);
