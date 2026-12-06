@@ -20,10 +20,9 @@
   --color-control-text: #0b1a30;
 
   /* Typography */
-  --font-display: "Baskerville", "Baskerville Old Face", Georgia, SimSun, "宋体", serif;
+  --font-display: Georgia, SimSun, "宋体", serif;
   --font-body: Georgia, SimSun, "宋体", serif;
-  --font-cjk: "Baskerville", "Baskerville Old Face", Georgia, SimSun, "宋体", serif;
-  --font-blog-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-cjk: Georgia, SimSun, "宋体", serif;
 
   /* Scale */
   --text-hero: clamp(3rem, 8vw, 6rem);

@@ -10,7 +10,7 @@
 | 样式管理   | 原生 CSS + CSS 变量（集中管理主题色、字体、字号等设计令牌）              |
 | 动效实现   | 原生 CSS 为主，少量 JS 辅助（按需引入 GSAP 增强动效）                    |
 | 图标系统   | 手动绘制 SVG（极简线性描边风格，保证设计一致性）                        |
-| 字体方案   | 中文宋体；英文标题 Baskerville Bold，常规英文正文 Georgia，Blog 正文无衬线 |
+| 字体方案   | 中文宋体；全站英文 Georgia，标题粗细按层级设置                      |
 | 播客实现   | RSS 2.0 XML 静态托管 + 客户端 JS 解析渲染                              |
 | 部署方式   | Render 静态站点（具体步骤参考 PLAN.md）                                 |
 
@@ -27,10 +27,9 @@
 ### 2.2 字体体系
 | Token 名称       | 取值                                      | 应用场景               |
 |------------------|-------------------------------------------|------------------------|
-| `--font-display` | Baskerville, Georgia, SimSun, serif         | 英文标题加粗；中文宋体 |
-| `--font-body`    | Georgia, SimSun, 宋体, serif                | 英文正文常规；中文宋体 |
-| `--font-cjk`     | Baskerville, Georgia, SimSun, 宋体, serif   | 中文及中英混排         |
-| `--font-blog-body` | 系统无衬线字体栈                         | Blog 文章正文         |
+| `--font-display` | Georgia, SimSun, 宋体, serif                | 标题及正文统一字体     |
+| `--font-body`    | Georgia, SimSun, 宋体, serif                | 英文正文 Georgia      |
+| `--font-cjk`     | Georgia, SimSun, 宋体, serif                | 中文及中英混排         |
 
 ### 2.3 字号体系（Modular Scale 1.25）
 | 层级   | 字号取值                | 应用场景               |

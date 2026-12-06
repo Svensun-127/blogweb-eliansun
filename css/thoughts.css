@@ -101,10 +101,6 @@
   align-self: center;
 }
 
-.thought-detail-article .thought-body {
-  font-family: var(--font-blog-body);
-}
-
 .thought-detail-article .thought-poem {
   margin: 0;
   font-family: inherit;
