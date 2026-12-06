@@ -1,4 +1,10 @@
 (function () {
+  var copyright = document.getElementById('site-copyright');
+  if (copyright) {
+    var currentYear = new Date().getFullYear();
+    copyright.textContent = 'Copyright © ' + (currentYear > 2026 ? '2026-' + currentYear : '2026') + ' Elian Sun';
+  }
+
   var nav = document.getElementById('bottom-nav');
   if (!nav) return;
 

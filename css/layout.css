@@ -46,6 +46,17 @@
   gap: 1.667rem;              /* 2/3 of original var(--space-lg), scales spacing between portrait / intro / about-info */
 }
 
+.site-copyright {
+  position: fixed;
+  left: 1.667rem;
+  bottom: 1rem;
+  font-family: var(--font-body);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  z-index: 11;
+}
+
 /* Logo container — scaled to 66.67% width, centered by flex parent */
 #logo-container {
   width: 66.67%;
