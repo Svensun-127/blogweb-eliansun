@@ -307,7 +307,9 @@ html[lang|="zh"] #hero-text span {
 }
 
 #controls button {
+  width: 42px;
   height: 42px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,14 +331,10 @@ html[lang|="zh"] #hero-text span {
 }
 
 #lang-toggle {
-  min-width: 42px;
-  padding: 0 16px;
   border-radius: 21px;
 }
 
 #theme-toggle {
-  width: 42px;
-  padding: 0;
   border-radius: 10px;
 }
 

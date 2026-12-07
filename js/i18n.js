@@ -95,6 +95,7 @@
   };
 
   if (!toggle) return;
+  var toggleLabel = toggle.querySelector('[data-language-label]') || toggle;
 
   var currentLang = localStorage.getItem('elian-lang') || 'en';
   applyLang(currentLang);
@@ -108,7 +109,7 @@
 
   function applyLang(lang) {
     html.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    toggle.textContent = lang === 'zh' ? 'E' : '中';
+    toggleLabel.textContent = lang === 'zh' ? 'E' : '中';
 
     /* Re-trigger hero animation on language switch */
     if (window.revealHero) {

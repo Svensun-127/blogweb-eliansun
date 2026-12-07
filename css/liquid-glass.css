@@ -1,0 +1,23 @@
+/* Liquid Glass UI for the language and theme controls. */
+#controls .site-glass-slot {
+  display: contents;
+}
+
+#controls .site-glass__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#controls button[data-site-glass]:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+#controls button[data-glass-ready]:hover {
+  filter: none;
+}
+
+#controls button[data-glass-ready]:active {
+  transform: none;
+}
