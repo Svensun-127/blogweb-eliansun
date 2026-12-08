@@ -41,6 +41,8 @@
   var listView = thoughtPage ? thoughtPage.querySelector('.thoughts-list-view') : null;
   var detailView = document.getElementById('thought-detail-view');
   var backBtn = document.getElementById('thought-back-btn');
+  var mainArea = document.getElementById('main-area');
+  var heroBanner = document.getElementById('hero-banner');
   var detailTitle = detailView ? detailView.querySelector('.thought-title') : null;
   var detailPoem = detailView ? detailView.querySelector('.thought-poem') : null;
   var detailSignature = detailView ? detailView.querySelector('.thought-signature') : null;
@@ -159,7 +161,7 @@
       var content = d[lang];
       if (!content) return;
       var excerpt = getExcerpt(content.poem);
-      html += '<article class="thought-entry" data-thought-id="' + id + '">' +
+      html += '<article class="thought-entry" data-thought-id="' + id + '" role="button" tabindex="0">' +
         '<h3 class="thought-title">' + escapeHTML(content.title) + '</h3>' +
         '<p class="thought-excerpt">' + escapeHTML(excerpt) + '</p>' +
         '<time class="thought-date" datetime="' + d.date + '">' + d.date + '</time>' +
@@ -190,13 +192,36 @@
     if (detailSignature) detailSignature.innerHTML = d.signature || '';
     listView.style.display = 'none';
     detailView.style.display = 'flex';
+    mainArea.classList.add('is-reading');
+    heroBanner.classList.remove('hero-returning');
+    backBtn.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      window.scrollTo({ top: window.scrollY + nav.getBoundingClientRect().top - 76, behavior: 'instant' });
+    } else {
+      mainArea.scrollTop = 0;
+    }
   }
 
-  function closeThoughtDetail() {
+  function closeThoughtDetail(restoreFocus) {
+    var previousId = currentThoughtId;
     currentThoughtId = null;
     if (!listView || !detailView) return;
+    var wasReading = mainArea.classList.contains('is-reading');
     listView.style.display = '';
     detailView.style.display = 'none';
+    mainArea.classList.remove('is-reading');
+    if (wasReading) {
+      heroBanner.classList.add('hero-returning');
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        heroBanner.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } else {
+        mainArea.scrollTop = 0;
+      }
+      if (restoreFocus && previousId) {
+        var entry = thoughtList.querySelector('[data-thought-id="' + previousId + '"]');
+        if (entry) entry.focus();
+      }
+    }
   }
 
   /* 点击文章条目 → 打开详情 */
@@ -207,12 +232,19 @@
         openThoughtDetail(entry.getAttribute('data-thought-id'));
       }
     });
+    thoughtPage.addEventListener('keydown', function (e) {
+      var entry = e.target.closest('.thought-entry');
+      if (entry && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openThoughtDetail(entry.getAttribute('data-thought-id'));
+      }
+    });
   }
 
   /* 返回列表按钮 */
   if (backBtn) {
     backBtn.addEventListener('click', function () {
-      closeThoughtDetail();
+      closeThoughtDetail(true);
     });
   }
 

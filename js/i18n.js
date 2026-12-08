@@ -111,11 +111,6 @@
     html.lang = lang === 'zh' ? 'zh-CN' : 'en';
     toggleLabel.textContent = lang === 'zh' ? 'E' : '中';
 
-    /* Re-trigger hero animation on language switch */
-    if (window.revealHero) {
-      setTimeout(window.revealHero, 50);
-    }
-
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.dataset.i18n;
       if (dict[lang] && dict[lang][key]) {

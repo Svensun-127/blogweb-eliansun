@@ -22,17 +22,27 @@
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
     if (localStorage.getItem('elian-theme')) return; /* user explicitly picked — do not override */
     var next = e.matches ? 'dark' : 'light';
-    html.dataset.theme = next;
+    setTheme(next);
     updateIcons(next);
   });
 
   toggle.addEventListener('click', function () {
     var current = html.dataset.theme;
     var next = current === 'dark' ? 'light' : 'dark';
-    html.dataset.theme = next;
+    setTheme(next);
     localStorage.setItem('elian-theme', next);
     updateIcons(next);
   });
+
+  function setTheme(theme) {
+    html.classList.add('theme-switching');
+    html.dataset.theme = theme;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        html.classList.remove('theme-switching');
+      });
+    });
+  }
 
   function updateIcons(theme) {
     if (!iconMoon || !iconSun) return;

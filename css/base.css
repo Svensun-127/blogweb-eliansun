@@ -204,6 +204,12 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- Reduced Motion ---------- */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

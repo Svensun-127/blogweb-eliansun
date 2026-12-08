@@ -67,10 +67,6 @@
   align-items: center;
 }
 
-#logo-container:hover {
-  transform: scale(1.05);
-}
-
 #logo-container img {
   max-width: 100%;
   max-height: 400px;
@@ -81,8 +77,10 @@
   transition: transform var(--transition-slow);
 }
 
-#logo-container:hover img {
-  transform: scale(1.02);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #logo-container:hover img {
+    transform: scale(1.02);
+  }
 }
 
 /* Intro heading — font-size KEPT at 2rem, container width scaled to 2/3 */
@@ -151,6 +149,19 @@
   background: var(--color-bg);
 }
 
+#main-area.is-reading #hero-banner {
+  display: none;
+}
+
+#hero-banner.hero-returning {
+  animation: heroReturn 150ms var(--ease-out-expo) both;
+}
+
+@keyframes heroReturn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 #hero-overlay {
   position: absolute;
   inset: 0;
@@ -180,8 +191,7 @@
   text-wrap: balance;
   color: var(--color-text);
   opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition: opacity 350ms var(--ease-out-expo);
 }
 
 #hero-text span {
@@ -202,7 +212,7 @@ html[lang|="zh"] #hero-text span {
 
 #hero-text.revealed {
   opacity: 1;
-  transform: translateX(0);
+  transition: opacity 350ms var(--ease-out-expo);
 }
 
 #hero-subtitle {
@@ -238,7 +248,7 @@ html[lang|="zh"] #hero-text span {
   align-items: center;
   justify-content: center;
   padding: var(--space-xl);
-  animation: pageFadeIn 400ms var(--ease-out-expo) both;
+  animation: pageFadeIn 150ms var(--ease-out-expo) both;
 }
 .page.visible {
   display: flex;             /* 【路由分离】仅当前激活页恢复为 flex 布局可见 */
@@ -247,11 +257,9 @@ html[lang|="zh"] #hero-text span {
 @keyframes pageFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -396,6 +404,7 @@ html[lang|="zh"] #hero-text span {
     border-bottom: 1px solid var(--color-border);
   }
   #logo-container { width: 120px; }
+  .site-copyright { position: static; align-self: flex-start; }
   #intro-text, #about-info { width: auto; }
   #intro-text h2 { font-size: 1.5rem; }
   #about-info { align-items: center; gap: 0.75rem; }
@@ -411,6 +420,7 @@ html[lang|="zh"] #hero-text span {
   }
   #hero-banner { height: 30vh; min-height: 200px; }
   #bottom-nav { gap: 1rem; }
+  #main-area.is-reading #bottom-nav { top: 76px; }
   #bottom-nav button { font-size: 1.3rem; }
   .page { padding: 2.5rem 1rem; }
 }
