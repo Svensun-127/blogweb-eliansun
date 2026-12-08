@@ -18,6 +18,14 @@
 
     if (!input) return;
 
+    /* 白色高光跟随鼠标在玻璃表面移动。 */
+    searchBar.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var bounds = searchBar.getBoundingClientRect();
+      searchBar.style.setProperty("--glow-x", (event.clientX - bounds.left) + "px");
+      searchBar.style.setProperty("--glow-y", (event.clientY - bounds.top) + "px");
+    });
+
     function filterEntries() {
       var query = input.value.trim().toLowerCase();
       var entries = listContainer

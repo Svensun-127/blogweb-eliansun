@@ -28,6 +28,29 @@
   outline-offset: 3px;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .search-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse 110px 70px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255, 255, 255, 0.3), transparent 100%);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  .search-bar:hover::before {
+    opacity: 1;
+  }
+}
+
+.search-bar > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+
 .search-icon {
   flex-shrink: 0;
   color: var(--color-muted);
