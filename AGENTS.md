@@ -133,7 +133,6 @@
 ```js
 const thoughtData = {
   '1': {
-    slug: 'after-the-gaokao',
     date: '2025-06-10',
     zh: { title: '文章标题', poem: '正文', signature: '落款' },
     en: { title: 'Title', poem: 'Body', signature: 'Signature' }
@@ -147,9 +146,9 @@ const thoughtData = {
 3. 切换到 About/Podcast 等其他页面 → 自动执行 `closeThoughtDetail()` 回到列表。
 
 ### 5.5 新增文章步骤
-1. 在 `js/nav.js` 的 `thoughtData` 中追加递增编号、唯一的 `slug`、日期和中英文内容，列表自动生成。
-2. 中英文共用 `/blog/<slug>/`。发布后保持原有短名，改标题时也保留链接。
-3. 新增文章或修改标题、首页模板时运行 `node scripts\build-blog.cjs`，将生成的 `blog/` 静态入口一起发布，核验直达和刷新。
+1. 每次上传新文章都自动生成专属链接，无需用户提供短名或额外提醒。在 `js/nav.js` 的 `thoughtData` 中追加递增编号、日期和中英文内容，默认省略 `slug`。
+2. 新增或修改文章、首页模板后，提交前自动执行 `node scripts\build-blog.cjs`。脚本根据英文标题生成唯一短名并写回文章，重名时追加编号。中英文共用 `/blog/<slug>/`，改标题时保留已生成的短名。
+3. 同步提交 `js/nav.js`、`index.html` 和生成的 `blog/` 静态入口，按 4.4 部署。逐篇验证新链接能直达、刷新后仍显示正确文章，并向用户返回完整的线上专属链接。
 
 ## 六、Podcast 模块规范
 ### 6.1 条目格式

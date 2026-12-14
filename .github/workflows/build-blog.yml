@@ -1,0 +1,43 @@
+name: Generate blog permalinks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - js/nav.js
+      - index.html
+      - scripts/build-blog.cjs
+      - .github/workflows/build-blog.yml
+  workflow_dispatch:
+
+concurrency:
+  group: blog-permalinks
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Generate and verify static pages
+        run: |
+          node scripts/build-blog.cjs
+          node --check js/nav.js
+      - name: Publish missing links
+        run: |
+          git add -- js/nav.js index.html blog/index.html 'blog/*/index.html'
+          if git diff --cached --quiet; then
+            echo "All blog pages are current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(blog): generate article permalinks"
+          git push origin HEAD:main
