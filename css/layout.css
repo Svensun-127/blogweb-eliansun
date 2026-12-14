@@ -149,7 +149,7 @@
   background: var(--color-bg);
 }
 
-#main-area.is-reading #hero-banner {
+.is-reading #hero-banner {
   display: none;
 }
 
@@ -392,7 +392,8 @@ html[lang|="zh"] #hero-text span {
   height: 24px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  #controls { position: absolute; }
   #app { padding-left: 0; }
   #sidebar {
     position: relative;
@@ -420,7 +421,19 @@ html[lang|="zh"] #hero-text span {
   }
   #hero-banner { height: 30vh; min-height: 200px; }
   #bottom-nav { gap: 1rem; }
-  #main-area.is-reading #bottom-nav { top: 76px; }
   #bottom-nav button { font-size: 1.3rem; }
   .page { padding: 2.5rem 1rem; }
+
+  /* 手机阅读时只保留文章。顶部操作区随正文一起滚动。 */
+  .is-reading { --reader-gutter: clamp(1rem, 5vw, 1.5rem); }
+  .is-reading #sidebar,
+  .is-reading #bottom-nav { display: none; }
+  .is-reading #app { min-height: 100dvh; }
+  .is-reading #main-area { padding-inline: var(--reader-gutter); }
+  .is-reading #page-thoughts { padding: 0; }
+  .is-reading #controls {
+    top: var(--space-sm);
+    right: auto;
+    inset-inline-end: max(var(--reader-gutter), (100% - var(--reader-width)) / 2);
+  }
 }

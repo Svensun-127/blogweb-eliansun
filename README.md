@@ -1,5 +1,17 @@
 # Blogweb-eliansun
 
+## 博客永久链接
+
+列表地址为 `/blog/`，每篇文章的中英文版本共用 `/blog/<slug>/`。例如《自由》的地址为 `/blog/freedom/`。发布后请保留原有 `slug`，以免旧链接失效。
+
+在 `js/nav.js` 的 `thoughtData` 中追加递增编号、唯一的 `slug`、日期和双语内容。短名使用小写英文字母、数字和连字符。新增文章或修改首页模板、文章标题后，在项目根目录运行以下命令。
+
+```cmd
+node scripts\build-blog.cjs
+```
+
+脚本从 `index.html` 生成 `blog/` 下的静态入口。将这些文件随站点一起发布即可直接访问和刷新，无需配置服务器重写规则。
+
 ## Liquid Glass 按钮
 
 站点直接发布静态文件。右上角的语言和主题切换按钮使用 [Liquid Glass UI 的官方 GlassButton](https://liquidglass.onemorethink.dev/docs/button)，源码按 [按钮 Registry](https://liquidglass.onemorethink.dev/r/button.json) 原样保存在 `scripts/liquid-glass/upstream/`，由 `buttons.jsx` 接入页面。仅更新玻璃按钮源码或适配器时需要重新生成 `js/vendor/liquid-glass.js`。

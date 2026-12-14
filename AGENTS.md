@@ -62,7 +62,7 @@
 │   └── responsive.css  # 响应式断点（移动端/平板适配）
 ├── js/
 │   ├── cursor.js       # 自定义鼠标指针交互逻辑
-│   ├── navigation.js   # 页面切换、平滑滚动、Thoughts 数据管理
+│   ├── nav.js          # 页面切换、文章永久链接、Thoughts 数据管理
 │   ├── theme.js        # 明暗模式切换（含 localStorage 持久化）
 │   ├── i18n.js         # 中英文内容切换逻辑
 │   ├── podcast.js      # RSS 解析、播客播放器、列表渲染
@@ -97,6 +97,11 @@
 - scope：thoughts/podcast/layout 等模块名
 - description：简洁描述修改内容（中文）
 
+### 4.4 默认部署与验收
+- 除非用户明确要求暂不发布，网站修改完成并通过测试后，默认直接部署，无需再次询问。只完成本地修改或推送就结束，会漏掉线上验收。
+- 发布前检查变更范围，仅提交本次相关文件，排除密钥、草稿及其他无关文件。推送到 `origin/main` 触发 Render 自动部署。
+- 等待部署生效，通过 `https://elisun.cc.cd/` 核对新版本和受影响的页面、资源及交互。遇到缓存或部署异常时继续排查，确认线上生效后再报告完成。
+
 ## 五、Thoughts 模块规范
 ### 5.1 双视图架构
 - 列表视图：默认展示，仅显示标题+首句+省略号+日期，占据右侧主视觉区；
@@ -124,13 +129,14 @@
 
 ### 5.4 交互逻辑（JS）
 #### 数据存储
-在 `navigation.js` 中维护 `thoughtData` 对象，以 `data-thought-id` 为键：
+在 `js/nav.js` 中维护 `thoughtData` 对象，以 `data-thought-id` 为键：
 ```js
 const thoughtData = {
   '1': {
-    title: '文章标题',
-    poem: '完整正文内容（支持换行）',
-    signature: '落款/签名'
+    slug: 'after-the-gaokao',
+    date: '2025-06-10',
+    zh: { title: '文章标题', poem: '正文', signature: '落款' },
+    en: { title: 'Title', poem: 'Body', signature: 'Signature' }
   },
   // 新增文章按 ID 递增追加
 };
@@ -141,10 +147,9 @@ const thoughtData = {
 3. 切换到 About/Podcast 等其他页面 → 自动执行 `closeThoughtDetail()` 回到列表。
 
 ### 5.5 新增文章步骤
-1. 在 `.thoughts-list` 末尾追加 `<article class="thought-entry">`，`data-thought-id` 为当前最大值 +1；
-2. 列表条目仅填写标题、正文首句+`...`、发布日期；
-3. 完整内容存入 `navigation.js` 的 `thoughtData` 中；
-4. 不改动布局/配色，仅更新 HTML 文字和 JS 数据。
+1. 在 `js/nav.js` 的 `thoughtData` 中追加递增编号、唯一的 `slug`、日期和中英文内容，列表自动生成。
+2. 中英文共用 `/blog/<slug>/`。发布后保持原有短名，改标题时也保留链接。
+3. 新增文章或修改标题、首页模板时运行 `node scripts\build-blog.cjs`，将生成的 `blog/` 静态入口一起发布，核验直达和刷新。
 
 ## 六、Podcast 模块规范
 ### 6.1 条目格式

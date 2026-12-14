@@ -1,61 +1,8 @@
 (function () {
-  var copyright = document.getElementById('site-copyright');
-  if (copyright) {
-    var currentYear = new Date().getFullYear();
-    copyright.textContent = 'Copyright © ' + (currentYear > 2026 ? '2026-' + currentYear : '2026') + ' Elian Sun';
-  }
-
-  var nav = document.getElementById('bottom-nav');
-  if (!nav) return;
-
-  var buttons = nav.querySelectorAll('button[data-page]');
-  var pages = document.querySelectorAll('.page');
-
-  /* 【路由分离】切换可见页面，隐藏其余 */
-  function showPage(name) {
-    pages.forEach(function (p) {
-      p.classList.toggle('visible', p.dataset.page === name);
-    });
-    buttons.forEach(function (b) {
-      b.classList.toggle('active', b.dataset.page === name);
-    });
-    /* 切换到其他页面时，关闭文章详情 */
-    if (name !== 'thoughts') {
-      closeThoughtDetail();
-    }
-  }
-
-  /* 默认展示 About Me */
-  showPage('about');
-
-  /* 点击导航切换页面 */
-  nav.addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-page]');
-    if (!btn) return;
-    showPage(btn.dataset.page);
-  });
-
-  /* ========== Thoughts 列表 / 详情切换 ========== */
-  var thoughtPage = document.getElementById('page-thoughts');
-  var thoughtList = thoughtPage ? thoughtPage.querySelector('.thoughts-list') : null;
-  var listView = thoughtPage ? thoughtPage.querySelector('.thoughts-list-view') : null;
-  var detailView = document.getElementById('thought-detail-view');
-  var backBtn = document.getElementById('thought-back-btn');
-  var mainArea = document.getElementById('main-area');
-  var heroBanner = document.getElementById('hero-banner');
-  var detailTitle = detailView ? detailView.querySelector('.thought-title') : null;
-  var detailPoem = detailView ? detailView.querySelector('.thought-poem') : null;
-  var detailSignature = detailView ? detailView.querySelector('.thought-signature') : null;
-  var currentThoughtId = null;
-
-  /* 获取当前语言 */
-  function getLang() {
-    return localStorage.getItem('elian-lang') || 'en';
-  }
-
-  /* 文章数据：data-thought-id → { date, zh: {...}, en: {...} } */
+  /* slug 是中英文共用的永久链接，发布后即使改标题也保持不变。 */
   var thoughtData = {
     '1': {
+      slug: 'after-the-gaokao',
       date: '2025-06-10',
       zh: {
         title: '《庆丰十二年六月十日作》',
@@ -69,6 +16,7 @@
       }
     },
     '2': {
+      slug: 'freedom',
       date: '2026-04-24',
       zh: {
         title: '《自由》',
@@ -82,6 +30,7 @@
       }
     },
     '3': {
+      slug: 'the-world-is-both-cruel-and-tender',
       date: '2026-07-02',
       zh: {
         title: '《这世界即残酷又温柔》读书笔记',
@@ -95,6 +44,7 @@
       }
     },
     '4': {
+      slug: 'investment-notes-001',
       date: '2026-07-20',
       zh: {
         title: '投资笔记001',
@@ -108,6 +58,7 @@
       }
     },
     '5': {
+      slug: 'investment-notes-002',
       date: '2026-07-31',
       zh: {
         title: '投资笔记002',
@@ -121,6 +72,59 @@
       }
     }
   };
+
+  /* 静态入口生成脚本与浏览器共用同一份文章数据。 */
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = thoughtData;
+    return;
+  }
+
+  var copyright = document.getElementById('site-copyright');
+  if (copyright) {
+    var currentYear = new Date().getFullYear();
+    copyright.textContent = 'Copyright © ' + (currentYear > 2026 ? '2026-' + currentYear : '2026') + ' Elian Sun';
+  }
+
+  var nav = document.getElementById('bottom-nav');
+  if (!nav) return;
+
+  var buttons = nav.querySelectorAll('button[data-page]');
+  var pages = document.querySelectorAll('.page');
+  var thoughtPage = document.getElementById('page-thoughts');
+  var thoughtList = thoughtPage ? thoughtPage.querySelector('.thoughts-list') : null;
+  var listView = thoughtPage ? thoughtPage.querySelector('.thoughts-list-view') : null;
+  var detailView = document.getElementById('thought-detail-view');
+  var backBtn = document.getElementById('thought-back-btn');
+  var mainArea = document.getElementById('main-area');
+  var heroBanner = document.getElementById('hero-banner');
+  var detailTitle = detailView ? detailView.querySelector('.thought-title') : null;
+  var detailPoem = detailView ? detailView.querySelector('.thought-poem') : null;
+  var detailSignature = detailView ? detailView.querySelector('.thought-signature') : null;
+  var currentThoughtId = null;
+
+  /* 固定资源根目录，避免 pushState 后相对路径随地址变化。 */
+  var root = new URL('.', document.baseURI);
+  document.querySelector('base').href = root.href;
+  var blogPath = root.pathname + 'blog/';
+  var indexFile = location.protocol === 'file:' ? 'index.html' : '';
+  var ids = Object.keys(thoughtData).reverse();
+
+  function articlePath(id) {
+    return blogPath + thoughtData[id].slug + '/';
+  }
+
+  function getLang() {
+    return localStorage.getItem('elian-lang') || 'en';
+  }
+
+  function showPage(name) {
+    pages.forEach(function (p) {
+      p.classList.toggle('visible', p.dataset.page === name);
+    });
+    buttons.forEach(function (b) {
+      b.classList.toggle('active', b.dataset.page === name);
+    });
+  }
 
   /* 从正文第一行生成摘要 */
   function getExcerpt(text) {
@@ -154,102 +158,111 @@
   /* 动态渲染文章列表 */
   function renderThoughtList(lang) {
     if (!thoughtList) return;
-    var ids = ['5', '4', '3', '2', '1'];
     var html = '';
     ids.forEach(function (id) {
       var d = thoughtData[id];
       var content = d[lang];
       if (!content) return;
       var excerpt = getExcerpt(content.poem);
-      html += '<article class="thought-entry" data-thought-id="' + id + '" role="button" tabindex="0">' +
+      html += '<a class="thought-entry" data-thought-id="' + id + '" href="' + articlePath(id) + indexFile + '">' +
         '<h3 class="thought-title">' + escapeHTML(content.title) + '</h3>' +
         '<p class="thought-excerpt">' + escapeHTML(excerpt) + '</p>' +
         '<time class="thought-date" datetime="' + d.date + '">' + d.date + '</time>' +
-        '</article>';
+        '</a>';
     });
     thoughtList.innerHTML = html;
 
     /* 语言切换时，如果详情页正打开，同步刷新详情内容 */
-    if (currentThoughtId && detailView && detailView.style.display === 'flex') {
-      var d2 = thoughtData[currentThoughtId];
-      var c2 = d2 && d2[lang];
-      if (c2) {
-        if (detailTitle) detailTitle.innerHTML = c2.title;
-        renderDetailPoem(c2.poem);
-        if (detailSignature) detailSignature.innerHTML = c2.signature || '';
-      }
-    }
+    if (currentThoughtId) renderArticle(currentThoughtId, lang);
+    else if (thoughtPage.classList.contains('visible')) document.title = blogTitle(lang);
+  }
+
+  function blogTitle(lang) {
+    return (lang === 'zh' ? '博客' : 'Blog') + ' | Elian';
+  }
+
+  function renderArticle(id, lang) {
+    var d = thoughtData[id][lang];
+    document.title = d.title + ' | Elian';
+    detailTitle.textContent = d.title;
+    renderDetailPoem(d.poem);
+    detailSignature.textContent = d.signature || '';
   }
 
   function openThoughtDetail(id) {
     currentThoughtId = id;
-    if (!listView || !detailView || !thoughtData[id]) return;
-    var lang = getLang();
-    var d = thoughtData[id][lang];
-    if (!d) return;
-    if (detailTitle) detailTitle.innerHTML = d.title;
-    renderDetailPoem(d.poem);
-    if (detailSignature) detailSignature.innerHTML = d.signature || '';
+    renderArticle(id, getLang());
     listView.style.display = 'none';
     detailView.style.display = 'flex';
-    mainArea.classList.add('is-reading');
+    document.body.classList.add('is-reading');
     heroBanner.classList.remove('hero-returning');
     backBtn.focus({ preventScroll: true });
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      window.scrollTo({ top: window.scrollY + nav.getBoundingClientRect().top - 76, behavior: 'instant' });
-    } else {
-      mainArea.scrollTop = 0;
-    }
+    window.scrollTo(0, 0);
+    mainArea.scrollTop = 0;
   }
 
   function closeThoughtDetail(restoreFocus) {
     var previousId = currentThoughtId;
     currentThoughtId = null;
     if (!listView || !detailView) return;
-    var wasReading = mainArea.classList.contains('is-reading');
     listView.style.display = '';
     detailView.style.display = 'none';
-    mainArea.classList.remove('is-reading');
-    if (wasReading) {
+    document.body.classList.remove('is-reading');
+    if (previousId) {
       heroBanner.classList.add('hero-returning');
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        heroBanner.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (getComputedStyle(mainArea).overflowY === 'visible') {
+        nav.scrollIntoView({ block: 'start' });
       } else {
         mainArea.scrollTop = 0;
       }
-      if (restoreFocus && previousId) {
+      if (restoreFocus) {
         var entry = thoughtList.querySelector('[data-thought-id="' + previousId + '"]');
         if (entry) entry.focus();
       }
     }
   }
 
-  /* 点击文章条目 → 打开详情 */
-  if (thoughtPage) {
-    thoughtPage.addEventListener('click', function (e) {
-      var entry = e.target.closest('.thought-entry');
-      if (entry) {
-        openThoughtDetail(entry.getAttribute('data-thought-id'));
-      }
-    });
-    thoughtPage.addEventListener('keydown', function (e) {
-      var entry = e.target.closest('.thought-entry');
-      if (entry && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        openThoughtDetail(entry.getAttribute('data-thought-id'));
-      }
-    });
+  /* 直接访问、站内导航和浏览器前进后退都以当前地址为准。 */
+  function renderRoute() {
+    var path = location.pathname.replace(/index\.html$/, '');
+    var isBlog = path.startsWith(blogPath);
+    var id = ids.find(function (key) { return articlePath(key) === path; });
+    showPage(isBlog ? 'thoughts' : 'about');
+    if (id) {
+      openThoughtDetail(id);
+    } else {
+      closeThoughtDetail(isBlog);
+      document.title = isBlog ? blogTitle(getLang()) : 'Elian';
+    }
   }
 
-  /* 返回列表按钮 */
-  if (backBtn) {
-    backBtn.addEventListener('click', function () {
-      closeThoughtDetail(true);
-    });
+  function navigate(path) {
+    if (location.pathname === path + indexFile) return;
+    if (indexFile) {
+      location.assign(path + indexFile);
+      return;
+    }
+    history.pushState(null, '', path);
+    renderRoute();
   }
 
-  /* 初始渲染 */
+  nav.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-page]');
+    if (btn) navigate(btn.dataset.page === 'thoughts' ? blogPath : root.pathname);
+  });
+
+  /* 保留浏览器原生的中键、组合键及右键复制链接行为。 */
+  thoughtList.addEventListener('click', function (e) {
+    var entry = e.target.closest('a.thought-entry');
+    if (!entry || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate(articlePath(entry.dataset.thoughtId));
+  });
+
+  backBtn.addEventListener('click', function () { navigate(blogPath); });
+  window.addEventListener('popstate', renderRoute);
   renderThoughtList(getLang());
+  renderRoute();
 
   /* 暴露给 i18n.js 在语言切换时调用 */
   window.renderThoughtList = renderThoughtList;
