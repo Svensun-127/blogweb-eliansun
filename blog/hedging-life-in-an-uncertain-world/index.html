@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedging Life in an Uncertain World | Elian</title>
+  <link rel="stylesheet" href="css/base.css?v=20261208">
+  <link rel="stylesheet" href="css/layout.css?v=20261214">
+  <link rel="stylesheet" href="css/stars.css?v=2">
+  <link rel="stylesheet" href="css/about.css?v=20261113-1">
+  <link rel="stylesheet" href="css/thoughts.css?v=20261214">
+  <link rel="stylesheet" href="css/search.css?v=20261208-3">
+  <link rel="stylesheet" href="css/liquid-glass.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <style>
+    [data-theme="light"] #logo-container .avatar-dark,
+    [data-theme="dark"] #logo-container .avatar-light { display: none; }
+    #about-info .about-item-social { flex-direction: row !important; align-items: center; }
+  </style>
+  <link rel="stylesheet" href="css/markdown.css?v=a22852b22d67">
+</head>
+<body class="is-reading">
+  <div id="controls">
+    <button id="lang-toggle" type="button" data-site-glass aria-label="Switch language" title="Switch Language"><span data-language-label>E</span></button>
+    <button id="theme-toggle" type="button" data-site-glass aria-label="Toggle dark mode" title="Dark/Light Mode">
+      <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+
+  <main id="app">
+    <aside id="sidebar">
+      <div id="logo-container">
+        <img class="avatar-light" src="assets/images/avatar-light-cream.png" alt="Elian pixel-art avatar">
+        <img class="avatar-dark" src="assets/images/avatar.png" alt="Elian pixel-art avatar">
+      </div>
+      <div id="intro-text">
+        <h2 data-i18n="intro">你好，我是Elian</h2>
+      </div>
+      <div id="about-info">
+        <div class="about-item">
+          <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <line x1="8" y1="14" x2="8" y2="14.01"/>
+            <line x1="12" y1="14" x2="12" y2="14.01"/>
+            <line x1="8" y1="18" x2="8" y2="18.01"/>
+            <line x1="12" y1="18" x2="12" y2="18.01"/>
+          </svg>
+          <span>2006</span>
+        </div>
+        <div class="about-item">
+          <svg class="icon-line" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href="mailto:eliansun7@gmail.com">eliansun7@gmail.com</a>
+        </div>
+        <div class="about-item about-item-social">
+          <a class="social-icon-link" href="https://github.com/Svensun-127" target="_blank" rel="noopener" title="GitHub">
+            <svg class="social-icon social-icon-github" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+          <a class="social-icon-link" href="https://x.com/eliansun7" target="_blank" rel="noopener" title="X (Twitter)">
+            <svg class="social-icon social-icon-x" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <p id="site-copyright" class="site-copyright">Copyright © 2026 Elian Sun</p>
+    </aside>
+
+    <section id="main-area">
+      <div id="hero-banner">
+        <div id="hero-overlay">
+          <div id="hero-text-wrapper">
+            <h1 id="hero-text"><span class="hero-line-first" data-i18n="hero-line-first">Mind arises,</span><span class="hero-line-second" data-i18n="hero-line-second">unattached</span></h1>
+          </div>
+        </div>
+      </div>
+
+      <nav id="bottom-nav">
+        <button data-page="about" class="active" data-i18n="nav-about">About Me</button>
+        <button data-page="thoughts" data-i18n="nav-thoughts">Thoughts</button>
+      </nav>
+
+      <div id="content-area">
+        <section id="page-about" class="page" data-page="about">
+          <div class="about-sections">
+            <div class="about-section">
+              <ul class="about-list">
+                <li data-i18n="tag-buddhism">Buddhist 🪷</li>
+                <li data-i18n="tag-stock">Option Trader 📈</li>
+                <li data-i18n="tag-spurs">Spurs Fan 🏀</li>
+                <li data-i18n="tag-dogs">Dog Lover 🐾</li>
+                <li data-i18n="tag-sneakers">Sneaker-dog 👟</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="page-thoughts" class="page visible" data-page="thoughts">
+          <!-- 列表视图 -->
+          <div class="thoughts-list-view" style="display:none">
+            <div class="search-bar" data-glass-host>
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" class="search-input" data-i18n-placeholder="search-thoughts" placeholder="" data-i18n="search-thoughts" autocomplete="off">
+              <button class="search-clear" aria-label="Clear search" style="display:none">&times;</button>
+            </div>
+            <div class="thoughts-list"></div>
+            <div class="search-no-results" style="display:none" data-i18n="search-no-results">No results found</div>
+          </div>
+          <!-- 文章详情视图（初始隐藏，JS 动态填充内容） -->
+          <div id="thought-detail-view">
+            <button id="thought-back-btn" class="thought-back-btn" data-i18n="thought-back">← Back to list</button>
+            <article class="markdown-article" data-thought-id="6" data-markdown-lang="en" lang="en">
+<h1 class="thought-title">Hedging Life in an Uncertain World</h1>
+<p>I’m twenty, in college, and just learning to trade. AI is advancing exponentially, the economy is slowing, jobs are harder to come by, and a degree counts for less than it used to. I often feel lost when I think about the future. So I’ve been reading everything I can get my hands on, looking for answers.</p>
+<p>While learning to trade options, I picked up a few books by Nassim Nicholas Taleb. His ideas have changed how I think about trading and how I live. One question in particular stayed with me.</p>
+<p><strong>How can I build hedges into my life so I’m less fragile, better able to withstand shocks I can’t foresee, and left with more choices down the road?</strong></p>
+<h2>1. Hedging a trade</h2>
+<p>In simple terms, there are two ways to hedge a trade.</p>
+<ol>
+<li>Go long an asset and take a short position in that same asset.</li>
+</ol>
+<p>Say you buy 100 shares of Apple at $100 a share. You also pay $200 for a put option with a strike price of $95.</p>
+<p><a class="article-image" href="assets/articles/6/image.png" target="_blank" rel="noopener"><img src="assets/articles/6/image.png" alt="Payoff at expiration for Apple shares, the put, and the combined position. The hedge limits the loss to $700." decoding="async"></a><span class="image-caption">Stock (dashed) · Put (green) · Hedged position (blue)</span></p>
+<p>For a known cost of $200, you’ve capped your loss at $700 while keeping the upside theoretically unlimited.</p>
+<ol start="2">
+<li>Go long asset A and also go long asset B, which is negatively correlated with A.</li>
+</ol>
+<p>Suppose you own a broad basket of U.S. stocks and some gold. On March 2, 2026, the first trading day after war broke out between the U.S. and Iran, global equities fell 0.64% while gold rose about 2.7%.</p>
+<h2>2. Hedging in everyday life</h2>
+<h3>1. Risks that are hard to hedge directly</h3>
+<p>Fragility is the tendency of something, whether an object or a system, to suffer harm when faced with uncertainty, volatility, or an external shock.</p>
+<p>Consider three cases.</p>
+<p>Someone puts every penny they’ve saved into a single stock. They could lose their entire savings, and the upside is theoretically unlimited. You’d think they were crazy.</p>
+<p>Someone else goes all in on one stock with their savings and a bank loan. Now they stand to lose their savings plus the principal and interest on the loan. The upside is still theoretically unlimited. You’d call them a compulsive gambler headed for a nasty fall.</p>
+<p>A third person assumes that until their loans are paid off, they’ll keep their job, earn a steady salary, and face no major family emergency. On that basis, they borrow money to buy a home and a car. They’re risking their savings plus principal and interest. The upside is theoretically unlimited, though here at home both houses and cars have been losing value in recent years. What would you think of this person?</p>
+<p>You’d probably think they were perfectly normal.</p>
+<p>In the first two cases, we can manage the risk with the hedges I described earlier. But how do you hedge the risk of buying a home and a car? For now, I’d put that in the category of risks we can’t hedge directly.</p>
+<h3>2. Risks we can hedge</h3>
+<p>Which of the two trading strategies translates more easily to everyday life? I find the second one more intuitive.</p>
+<p>Go long asset A and also go long asset B, whose returns are negatively or only weakly correlated with A’s.</p>
+<p>Think of a job, a degree, or a professional skill as an asset worth investing in. To “go long” in life is to put your money, time, and energy into something in the hope of a future return.</p>
+<p>Here are two examples.</p>
+<p><strong>Example 1.</strong> You manage a brick-and-mortar travel agency (A).</p>
+<p>How might you hedge your reliance on a physical storefront?</p>
+<p>For a side business (B), you could build a social media account around a topic unrelated to travel, sell through WeChat, or open a shop on Taobao.</p>
+<p>What if you wanted to hedge your exposure to tourism?</p>
+<p>You could start a neighborhood business selling inexpensive cigarettes, alcohol, or secondhand goods. When the economy turns sour, people cut back on discretionary spending like travel. Demand for affordable goods may even rise.</p>
+<p>And if you wanted to hedge both at once?</p>
+<p>You might open a shop on Xianyu selling the same kinds of goods online. You’d depend on neither foot traffic nor demand for travel.</p>
+<p>Suppose you’d already built that combination of A and B before a crisis hit. A shock like the 2020 pandemic might wipe out much of the agency’s revenue, but you’d still have another income stream. You might even benefit from the shift in spending habits. That’s what makes the combination antifragile.</p>
+<p><strong>Example 2.</strong> You’re an ordinary undergraduate majoring in math (A).</p>
+<p>Imagine two students, X and Y. Neither is a math prodigy. Neither chose the major out of a love for the subject.</p>
+<p>X doesn’t hedge. He believes a degree guarantees a job. Study hard and a good one will follow. For four years, he goes all in on math, earns a 3.95 GPA, and takes on internships and research projects. A student’s job is to study. Why worry about anything else? He rarely looks beyond his major for career ideas. The main skill he picks up in four years? Solving math problems.</p>
+<p>Y hedges. He knows math isn’t his strong suit. His GPA is just 3.0. Alongside his coursework, he starts learning about AI as a freshman and tries his hand at content creation, podcasting, and trading (B). He fails more often, but each attempt teaches him what he’s bad at or simply doesn’t enjoy. By his second year, he’s figured out that he can make people laugh on camera. He also speaks excellent English. So he starts making videos about English and building an audience.</p>
+<p>By graduation, AI has inevitably grown smarter and taken over more work in math, statistics, computing, accounting, design, and other fields. Is this a black swan? Or has the black swan spent the past few years turning into an ordinary white one, so gradually that we can barely tell the difference? Are the shocks we once worried about becoming part of everyday life?</p>
+<p>X has sent out more than a thousand résumés without landing a job. Now X has to start from scratch in a field outside math.</p>
+<p>After more than two years, Y has developed a distinctive voice and built a loyal audience of 500,000 followers across platforms. Y isn’t getting rich, but each month’s earnings cover living expenses. The following is still modest by some standards, yet now that the early days of posting videos to almost no one are over, the numbers are growing exponentially.</p>
+<p>That’s the kind of hedge I’d like to build into my life. B might always supplement A. It might gradually replace A. Or one day, when A is gone, B might become the new A.</p>
+<h2>A final thought — Go with the trend</h2>
+<p>What separates trading from gambling?</p>
+<p>Following the trend.</p>
+<p>Traders have trends they can follow. Gamblers don’t.</p>
+<p><strong>Trading</strong></p>
+<p>Take the broader market. The Federal Reserve starts cutting rates. Liquidity improves, money flows into tech stocks, and the market climbs. An uptrend takes shape.</p>
+<p>Or take a single tech stock. It keeps making higher highs and higher lows. A trader can ride the trend, staying long until signs of a possible reversal suggest it’s time to change course.</p>
+<p><strong>Gambling</strong></p>
+<p>Even if a roulette wheel lands on red ten times in a row, the odds of red on the next spin don’t go up. Past spins tell you nothing useful about where to place your next bet. What looks like a trend gives you nothing to follow.</p>
+<p>For forty years, the economy of Country Z grew rapidly, property prices rose over the long run, and jobs became more plentiful. We got used to that trajectory. We came to expect tomorrow to be better than today.</p>
+<p>After the pandemic, that trend shifted. Many industries left their years of rapid growth behind, and the job market grew more difficult. We can’t keep making decisions about school, work, and the future on the assumption that the old trend will continue. Going all in on a single field with borrowed money makes even less sense.</p>
+<p>With AI advancing so quickly and so much of the future up in the air, we can’t afford to bet on a seemingly “certain” outcome just because it fits the way we’ve lived so far.</p>
+<p>As Taleb points out, in many domains with fat-tailed distributions, we tend to underestimate both the likelihood of extreme events and the damage they can do.</p>
+<p>I don’t hedge my life expecting every investment to pay off. I do it to give myself more choices and to keep one failure from wiping out everything I’ve worked for. We can’t know which path will prove right. We can make sure our lives don’t depend on any one path being right.</p>
+</article>
+<article class="markdown-article" data-thought-id="6" data-markdown-lang="zh" lang="zh-CN" hidden>
+<h1 class="thought-title">对冲人生<span class="article-subtitle">——如何应对不确定的未来？</span></h1>
+<p>在这个ai发展呈指数函数增加的时代，在这个经济放缓，就业环境恶化，学历贬值的时代，作为一个刚刚学习交易的20岁大学生，我时常对不确定未来感到迷茫。于是希望通过大量阅读寻找答案。</p>
+<p>学习期权交易的过程中，最近读了塔勒布的系列丛书，发现他的智慧无论在交易，还是生活中都对我有启发，于是有了本文的主题：</p>
+<p><strong>在人生中构建有效的对冲结构，降低自身的脆弱性，抵御不可预测的冲击，并为未来创造更多的选择权。</strong></p>
+<h2>1. 交易中的对冲</h2>
+<p>简单理解，在交易中，有两种对冲方式：</p>
+<ol>
+<li>做多A资产，同时做空A资产。</li>
+</ol>
+<p>比如你以100$的价格买入100股苹果股票，同时花200$买入一张行权价为95美元的 Put（看跌期权）。</p>
+<p><a class="article-image" href="assets/articles/6/image.png" target="_blank" rel="noopener"><img src="assets/articles/6/image.png" alt="到期盈亏图。灰色虚线为股票，绿色为看跌期权，蓝色为对冲组合，最大亏损为700美元。" decoding="async"></a></p>
+<p>可以看到，你牺牲了200美元的确定性成本，将最大亏损限制在700$，同时保留了无限的理论上涨空间。</p>
+<ol start="2">
+<li>做多A资产，同时做多与A呈现负相关性的B资产。</li>
+</ol>
+<p>比如你持有美股大盘股票，同时持有黄金。那么2026上半年美伊冲突，战争爆发后的首个交易日（3月2日），全球股市下跌0.64%，而黄金上涨约2.7%。</p>
+<h2>2. 生活中的对冲</h2>
+<h3>1. 不可直接对冲</h3>
+<p>脆弱性（Fragility）是指一个事物或系统在面对不确定性、波动和外部冲击时，容易受到损害的特性。</p>
+<p>以下有三种展示脆弱性情况：</p>
+<p>如果你看到一个人把自己所有的积蓄all in到一只股票（最大亏损=积蓄，理论最大盈利无限），你会觉得这是个疯子。</p>
+<p>如果你看到一个人把不仅自己所有的积蓄all in，而且还向银行借钱加杠杆all in到一只股票（最大亏损=积蓄＋借款本金＋利息，理论最大盈利无限），你会觉得这是个赌狗，会输地很惨。</p>
+<p>如果你看到一个人假设自己在还清贷款之前不会失业，工资稳定，家庭不能发生重大意外，因此去借钱买房，借钱买车（最大亏损=积蓄＋借款本金＋利息，理论最大盈利无限，但事实上近年来国内房子和车都在不断贬值），你会？你却会觉得这是个正常人......</p>
+<p>问题是，前两种情况，我们可以如前文所述建立对冲机制，管理风险，但是买房买车怎么对冲风险？不妨暂时把其归类为不可直接对冲。</p>
+<h3>2. 可对冲</h3>
+<p>交易中的两种对冲方式，哪种更容易应用到生活中？我认为第二种方式比较容易理解：</p>
+<p>做多资产A，同时做多与A呈现负相关或低相关性的资产B。</p>
+<p>如果我们把工作、学历、专业技能等现实中值得投入的事物看作资产，那么生活中的“做多”，就可以理解为将自己的金钱、时间和精力投入某个领域，并期待未来获得回报。</p>
+<p>接下来通过2个例子说明这种对冲方式：</p>
+<p><strong>例1</strong>：如果你是一个线下旅行社实体店(A)的店长。</p>
+<p>如果与“线下”形成对冲：</p>
+<p>B作为副业，可以是线上运营自媒体账号（做与旅游无关的内容），可以是微商，淘宝网店。</p>
+<p>如果与“旅游”形成对冲：</p>
+<p>B可以是在小区里做平价烟酒消费、二手商品的小生意。当经济环境恶化，人们减少旅游等非必要消费时，对平价商品的需求反而可能增加。</p>
+<p>如果同时与“线下+旅游” 形成对冲，不难得到：</p>
+<p>B可以是开线上闲鱼网店做平价烟酒消费、二手商品的小生意。既不依赖线下客流，也不依赖旅游需求。</p>
+<p>假设在风险到来之前，你就已经构建了组合A和B两个事业的反脆弱结构，那么，当类似2020年疫情的冲击发生时，即使旅行社的收入大幅下降，你仍然拥有另一个收入来源，甚至可能从消费习惯的改变中获益。</p>
+<p><strong>例2</strong>：如果你是一名普通的数学专业本科生（A）。</p>
+<p>假设有两名大学生X和Y，他们都不是数学天才，也并非因为热爱数学而选择这个专业。</p>
+<p>X 不进行对冲。相信“学历保证就业”是一条确定的未来道路，好好学习就可以找到好工作，大学四年全力做多数学专业知识，GPA 3.95, 积极参加实习和科研，相信学生就该好好学习，除此之外不用考虑这么多，也很少探索专业之外的职业可能性。主要习得技能：做数学题。</p>
+<p>Y 进行对冲。自知自己不擅长数学，GPA 只有3.0，于是，在完成学业的同时，他从大一开始学习AI，并尝试自媒体、播客、交易等不同领域（B）。Y经历了更多失败，但每一次失败都为他提供了新的经验，帮助他排除自己不擅长或不喜欢的事业。最终从大二确定，自己是个观众喜欢的幽默明星，同时英语说的很好，于是开始经营社媒账号，制作英语相关视频。</p>
+<p>毕业后，AI更加智能（不可阻挡），在数学，统计，计算机，会计，设计等领域替代了更多工作。这是，黑天鹅吗？还是过去几年，这只黑天鹅进化成为了普通的白天鹅，让人无法分辨，也就是说，我们之前认为的风险与冲击，正在成为常态？</p>
+<p>此时X的简历已经投了1000多份，依然找不到工作，不得不从0开始学习其他非数学领域。</p>
+<p>而Y的社媒在经过2年多的积累，逐渐形成了自己的内容风格，拥有了稳定的受众，全网已经达到了50w粉丝，不说赚大钱，每个月收入至少可以自给自足。虽然粉丝不多，但是在度过新人视频热度低的阶段后，粉丝数量正在呈现指数级上升趋势。</p>
+<p>综上所述，我们希望可以在生活中构建有效的对冲模型。在未来，B可能始终只是A的补充，也可能逐渐取代A，甚至在A消失之后成为新的A。</p>
+<h2>总结——顺势而为</h2>
+<p>有人说，交易与赌博的差别是什么？</p>
+<p>顺势而为之。</p>
+<p>交易者有趋势可顺，而赌博者没有。</p>
+<p><strong>交易</strong>：</p>
+<p>市场趋势：美联储开启降息周期，市场流动性改善，资金流入科技股，推动大盘上涨，从而形成上涨趋势。</p>
+<p>个股趋势：某科技股处于上涨趋势，不断形成更高的高点和更高的低点。此时，交易者可以顺势做多，直到观察到趋势可能反转的信号，再调整自己的交易方向。</p>
+<p><strong>赌博</strong>：</p>
+<p>轮盘赌，即使轮盘连续出现了十次红色，下一次出现红色的概率也不会因此提高。过去的结果无法为下一次下注提供有效的信息。看似存在趋势，实际上无势可循。</p>
+<p>在过去40年，Z国经济高速发展，房地产市场长期上涨，就业机会不断增加。人们逐渐习惯了这种增长趋势，认为明天会比今天更好。</p>
+<p>可疫情之后，这个趋势改变了，许多行业告别了过去的高速增长，就业市场也面临新的挑战。我们不能用旧的趋势逻辑学习，工作，规划未来，更不能all in加杠杆做多同一个领域。</p>
+<p>尤其是在这个人工智能加速发展、未来充满不确定性的时代，我们更不能仅凭过去的经验和生活方式，去押注一个看似“确定”的未来。</p>
+<p>就像塔勒布所说的，在许多具有肥尾特征的领域，极端事件发生的概率及其影响往往被低估。</p>
+<p>在生活中对冲的意义，不是让每一次投入都获得回报，而是在创造更多的选择权的同时，避免某一次失败摧毁此前所有的努力。我们无法确定未来哪条道路是正确的，但可以让自己不必依赖任何一条道路必然正确。</p>
+</article>
+            <article class="thought-detail-article" hidden>
+              <h3 class="thought-title"></h3>
+              <div class="thought-body">
+                <pre class="thought-poem"></pre>
+                <p class="thought-signature"></p>
+              </div>
+            </article>
+            <p class="thought-end-mark">— END —</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="js/nav.js?v=148f70062052"></script>
+  <script src="js/vendor/liquid-glass.js?v=20261208"></script>
+  <script src="js/theme.js?v=20261208"></script>
+  <script src="js/i18n.js?v=20261208"></script>
+  <script src="js/search.js?v=20261208-2"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/stars.js?v=20261208"></script>
+</body>
+</html>

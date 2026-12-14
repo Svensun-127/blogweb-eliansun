@@ -7,6 +7,10 @@ on:
       - js/nav.js
       - index.html
       - scripts/build-blog.cjs
+      - scripts/render-markdown.cjs
+      - scripts/markdown/**
+      - assets/articles/**
+      - css/markdown.css
       - .github/workflows/build-blog.yml
   workflow_dispatch:
 
@@ -17,6 +21,8 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    env:
+      ELIAN_BLOG_TOOLS: /tmp/elian-blog
     permissions:
       contents: write
     steps:
@@ -26,6 +32,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install the build-only Markdown renderer
+        run: |
+          mkdir -p "$ELIAN_BLOG_TOOLS"
+          cp scripts/markdown/package*.json "$ELIAN_BLOG_TOOLS/"
+          npm ci --ignore-scripts --prefix "$ELIAN_BLOG_TOOLS"
       - name: Generate and verify static pages
         run: |
           node scripts/build-blog.cjs

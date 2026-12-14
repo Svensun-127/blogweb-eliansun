@@ -70,6 +70,21 @@
         poem: 'Tesla crashed — likely tied to declining earnings in its latest financial report. Does this qualify as a valuation kill?\n\nBut still, every dip is a chance to add to your position. If you believe in the vast potential of Tesla FSD, Robotaxi, and Optimus over the visible horizon, then Tesla is not expensive today. So let\'s be grounded: TSLA year-end target, $450.\n\nThinking more rigorously, here is a professional method for estimating Tesla\'s fair value and buy price (drawing on the DCF model used by Gary Black):\n\nAssume 2030 Tesla EPS = $7.75\nAssume long-term earnings growth rate (CAGR) = 35%\nGiven PEG = PE ÷ Expected long-term EPS growth rate (%)\nAssume PEG = 2\n\n1. PE Multiple\nPE = PEG × Long-term growth rate\nPE = 2 × 35 = 70x\n\n2. 2030 Target Price (Undiscounted)\nTarget Price = EPS_{2030} × PE\nTarget Price = 7.75 × 70 = $542.50\n\n3. Current Fair Value (Discounted)\n$$\n\\text{Fair Value} = \\frac{\\text{EPS}_{2030} \\times \\text{PE}}{(1 + r)^n} = \\frac{7.75 \\times 70}{(1.148)^4} \\approx \\$312\n$$\n\nWhere:\n- n = 4 years (discount period)\n- Explanation of r:\nr is the discount rate, or the risk-adjusted cost of equity.\nr is used to discount the future value in 2030 back to the present (2026).\n\n- Formula:\nr = Risk-free rate + Beta × Equity risk premium\n= 4.6% (10-year Treasury yield) + 1.7 × 6% (ERP) = 14.8%\n\nPurpose: The minimum rate of return investors require to invest in TSLA (accounting for the risk-free rate plus equity risk compensation). The higher r is, the lower the discounted present value, and the more conservative the valuation.\n\n4. Suggested Buy Price\nBuy Price = Fair Value × 80% (20% margin of safety)\nBuy Price = 312 × 0.8 = $250\n\n--- Gary Black\n\nLet\'s wait and see!\n\nOn a side note, SPCX target buy price: $97, >10 shares. Starship\'s 13th test flight went off smoothly — I remain bullish on the space sector and SPCX!',
         signature: ''
       }
+    },
+    '6': {
+      slug: 'hedging-life-in-an-uncertain-world',
+      date: '2026-12-14',
+      markdown: true,
+      zh: {
+        title: '对冲人生——如何应对不确定的未来？',
+        excerpt: '在这个ai发展呈指数函数增加的时代，在这个经济放缓，就业环境恶化，学历贬值的时代...',
+        imageAlt: '到期盈亏图。灰色虚线为股票，绿色为看跌期权，蓝色为对冲组合，最大亏损为700美元。'
+      },
+      en: {
+        title: 'Hedging Life in an Uncertain World',
+        excerpt: 'I’m twenty, in college, and just learning to trade...',
+        captions: { 'image.png': 'Stock (dashed) · Put (green) · Hedged position (blue)' }
+      }
     }
   };
 
@@ -97,9 +112,11 @@
   var backBtn = document.getElementById('thought-back-btn');
   var mainArea = document.getElementById('main-area');
   var heroBanner = document.getElementById('hero-banner');
-  var detailTitle = detailView ? detailView.querySelector('.thought-title') : null;
+  var detailTitle = detailView ? detailView.querySelector('.thought-detail-article .thought-title') : null;
   var detailPoem = detailView ? detailView.querySelector('.thought-poem') : null;
   var detailSignature = detailView ? detailView.querySelector('.thought-signature') : null;
+  var legacyArticle = detailView.querySelector('.thought-detail-article');
+  var markdownArticles = detailView.querySelectorAll('[data-markdown-lang]');
   var currentThoughtId = null;
 
   /* 固定资源根目录，避免 pushState 后相对路径随地址变化。 */
@@ -163,7 +180,7 @@
       var d = thoughtData[id];
       var content = d[lang];
       if (!content) return;
-      var excerpt = getExcerpt(content.poem);
+      var excerpt = content.excerpt || getExcerpt(content.poem);
       html += '<a class="thought-entry" data-thought-id="' + id + '" href="' + articlePath(id) + indexFile + '">' +
         '<h3 class="thought-title">' + escapeHTML(content.title) + '</h3>' +
         '<p class="thought-excerpt">' + escapeHTML(excerpt) + '</p>' +
@@ -184,6 +201,11 @@
   function renderArticle(id, lang) {
     var d = thoughtData[id][lang];
     document.title = d.title + ' | Elian';
+    legacyArticle.hidden = !!thoughtData[id].markdown;
+    markdownArticles.forEach(function (article) {
+      article.hidden = article.dataset.thoughtId !== id || article.dataset.markdownLang !== lang;
+    });
+    if (thoughtData[id].markdown) return;
     detailTitle.textContent = d.title;
     renderDetailPoem(d.poem);
     detailSignature.textContent = d.signature || '';
@@ -196,7 +218,7 @@
     detailView.style.display = 'flex';
     document.body.classList.add('is-reading');
     heroBanner.classList.remove('hero-returning');
-    backBtn.focus({ preventScroll: true });
+    if (!thoughtData[id].markdown) backBtn.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     mainArea.scrollTop = 0;
   }
@@ -255,6 +277,8 @@
   thoughtList.addEventListener('click', function (e) {
     var entry = e.target.closest('a.thought-entry');
     if (!entry || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    /* Markdown 正文随独立页面加载，旧文章仍使用站内切换。 */
+    if (thoughtData[entry.dataset.thoughtId].markdown) return;
     e.preventDefault();
     navigate(articlePath(entry.dataset.thoughtId));
   });
